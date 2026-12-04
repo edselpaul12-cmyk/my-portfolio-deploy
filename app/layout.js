@@ -1,4 +1,20 @@
 import "./globals.css";
+import "./theme.css";
+import { Instrument_Serif, Manrope } from "next/font/google";
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-manrope",
+  display: "swap",
+});
 
 export const metadata = {
   title: "Edsel Paul Ortiz — Web Developer",
@@ -9,7 +25,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#111111",
+  themeColor: "#3b1c19",
 };
 
 // Runs before the page paints so the wrong theme never flashes.
@@ -24,8 +40,11 @@ const themeScript = `
 
 export default function RootLayout({ children }) {
   return (
-    // suppressHydrationWarning: the script above sets data-theme before React loads
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${instrument.variable} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

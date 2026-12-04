@@ -1,0 +1,107 @@
+/* =========================================================
+   theme.css: "Editorial paper" look. Loaded AFTER globals.css.
+   Warm cream paper, ink-black type, vermilion accent,
+   serif headings, hard offset shadows, arch-shaped photo.
+   Replace the whole contents of app/theme.css with this file.
+   ========================================================= */
+:root{
+  --bg:#f4efe6; --surface:#fbf8f1; --text:#1b1a17; --muted:#6b665c; --line:#d6cdbb;
+  --ink:#1b1a17; --pop:#e4572e;
+  --btn-bg:#1b1a17; --btn-text:#f4efe6; --shadow:rgba(27,26,23,.25);
+  --head-font:var(--font-fraunces),Georgia,"Times New Roman",serif;
+  --font:var(--font-dmsans),"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --max:72rem;
+}
+:root[data-theme="dark"]{
+  --bg:#15130f; --surface:#1e1b16; --text:#f2ece0; --muted:#a39b8b; --line:#3a352b;
+  --ink:#f2ece0; --pop:#ff7a4d;
+  --btn-bg:#f2ece0; --btn-text:#15130f; --shadow:rgba(0,0,0,.6);
+}
+::selection{background:var(--pop);color:#15130f}
+
+/* Flat paper background (the swirl photo is gone; you can delete public/bg.jpg) */
+body::before{background:var(--bg)}
+body{font-family:var(--font)}
+h1,h2,h3,.brand{font-family:var(--head-font)}
+
+/* Headings */
+h1{font-size:clamp(3.2rem,10vw,7rem);font-weight:500;letter-spacing:-.035em;line-height:.92}
+h2{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:500;letter-spacing:-.03em;margin-bottom:1.5rem}
+h3{font-weight:600}
+.eyebrow{display:block;font-family:var(--font);font-weight:700;font-size:.8rem;letter-spacing:.2em;color:var(--pop);margin-bottom:.6rem}
+.role{font-family:var(--head-font);font-style:italic;font-size:1.7rem;color:var(--muted)}
+
+/* Header: paper strip with ink rule, accent progress bar */
+header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:2px solid var(--ink)}
+#progress{height:4px;background:var(--pop);bottom:-3px}
+.brand{font-weight:600;font-size:1.25rem}
+.brand::before{content:"";display:inline-block;width:.6em;height:.6em;background:var(--pop);border-radius:50%;margin-right:.5em}
+nav a{border-radius:0;padding:.5rem .8rem}
+nav a.active{background:none;color:var(--text);font-weight:600}
+nav a::after{background:var(--pop);height:2px;bottom:.15rem}
+nav a.active::after{transform:scaleX(1)}
+.icon-btn{border-radius:50%;border:2px solid var(--ink);background:transparent}
+
+/* Hero: arch-shaped portrait */
+.photo{border:2px solid var(--ink);border-radius:999px 999px 0 0;background:var(--surface);box-shadow:none}
+.hero .photo{box-shadow:10px 10px 0 var(--pop)}
+.hero p{font-size:1.2rem}
+
+/* Buttons: pills */
+.btn{border:2px solid var(--ink);border-radius:999px;padding:.85rem 1.8rem}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Panels: sharp corners, ink borders, no glass */
+.card,.facts,.contact-list a{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--ink);border-radius:0}
+.card::after{background:var(--pop);height:5px}
+.card p{color:var(--muted)}
+.tags li{border:1px solid var(--ink);border-radius:999px;background:transparent}
+.shot{border:1px solid var(--ink);border-radius:0}
+.project.site,.project.app,.project.game,.project{--accent:var(--pop)}
+.kicker{color:var(--pop);font-weight:700}
+.shot span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Services: numbered rows */
+.grid.three{grid-template-columns:1fr;gap:0;counter-reset:svc}
+.grid.three .card{counter-increment:svc;display:grid;grid-template-columns:4rem 14rem 1fr;gap:1.25rem;align-items:baseline;background:none;border:0;border-top:1px solid var(--ink);padding:1.5rem 0}
+.grid.three .card:last-child{border-bottom:1px solid var(--ink)}
+.grid.three .card::before{content:"0" counter(svc);font-family:var(--head-font);font-size:1.6rem;color:var(--pop)}
+.grid.three .card::after{display:none}
+.grid.three .card h3{margin:0;font-size:1.5rem}
+
+/* Background: facts as a ruled list, round timeline dots */
+.facts{background:none;border:0;border-top:4px solid var(--ink);padding:.5rem 0 0}
+.timeline{border-left:2px solid var(--ink)}
+.timeline li::before{background:var(--pop);border-radius:50%;left:-7px}
+
+/* Contact rows slide to accent on hover */
+.contact-list a::before{background:var(--pop)}
+
+footer{border-top:2px solid var(--ink)}
+
+/* Hover: hard offset shadow instead of lift-and-glow */
+@media (hover:hover){
+  .card:hover,.project:hover{transform:translate(-4px,-4px);border-color:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  .grid.three .card:hover{transform:none;box-shadow:none}
+  .grid.three .card:hover h3{color:var(--pop)}
+  .photo:hover{transform:none}
+  .hero .photo:hover{box-shadow:10px 10px 0 var(--pop)}
+  .btn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--pop)}
+  .btn.primary:hover{background:var(--pop);color:#15130f;border-color:var(--ink)}
+  .btn:not(.primary):hover{background:var(--pop);color:#15130f;border-color:var(--ink)}
+  .tags li:hover{background:var(--pop);color:#15130f;border-color:var(--ink);transform:none}
+  .contact-list a:hover{transform:translateX(6px);border-color:var(--ink);color:#15130f}
+  .contact-list a:hover span:first-child{color:#15130f;opacity:.7}
+  .timeline li:hover{transform:none}
+}
+
+/* Tablet and phone */
+@media (max-width:900px){
+  .grid.three .card{grid-template-columns:3rem 1fr}
+  .grid.three .card p{grid-column:2}
+}
+@media (max-width:720px){
+  nav{background:var(--bg);border-bottom:2px solid var(--ink)}
+  .photo{border-radius:999px 999px 0 0;max-width:12rem;aspect-ratio:4/5}
+  .hero .photo{box-shadow:7px 7px 0 var(--pop)}
+}
