@@ -87,6 +87,7 @@ export default function Home() {
           </nav>
           <div className="tools">
             <button className="icon-btn" id="theme" type="button" aria-label="Switch to light mode"></button>
+            <a className="resume-btn" href="/Edsel_Paul_Ortiz_Resume_New.pdf" target="_blank" rel="noopener">Resume</a>
             <button className="icon-btn menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
           </div>
         </div>
@@ -97,7 +98,7 @@ export default function Home() {
         <section className="hero" id="home">
           <div className="wrap hero-grid">
             <div>
-              <h1>Edsel Paul Ortiz</h1>
+              <h1>Edsel <em>Paul</em> Ortiz</h1>
               <p className="role">Web Developer</p>
               <p>I build fast, responsive websites that work on any screen. I care about clean code, clear layouts, and sites that are easy for people to use and easy for clients to maintain.</p>
               <div className="actions">
@@ -114,7 +115,7 @@ export default function Home() {
         <section id="work">
           <div className="wrap">
             <span className="eyebrow">01 &mdash; Projects</span>
-            <h2>Featured Projects</h2>
+            <h2>Featured <em>Projects</em></h2>
             <p className="muted intro">Interface designs I&apos;ve put together, from a calm study app to a neon game menu. Each has its own look, built around the people who&apos;d use it.</p>
             <div className="projects">
               {projects.map((p) => (
@@ -138,7 +139,7 @@ export default function Home() {
         <section id="services">
           <div className="wrap">
             <span className="eyebrow">02 &mdash; Services</span>
-            <h2>Services</h2>
+            <h2>My <em>Services</em></h2>
             <div className="grid three">
               {services.map(([title, text]) => (
                 <article className="card" key={title}>
@@ -153,7 +154,7 @@ export default function Home() {
         <section id="skills">
           <div className="wrap">
             <span className="eyebrow">03 &mdash; Skills</span>
-            <h2>Skills</h2>
+            <h2>My <em>Skills</em></h2>
             <div className="grid skills">
               {skills.map(([title, text, tags]) => (
                 <article className="card" key={title}>
@@ -170,8 +171,8 @@ export default function Home() {
           <div className="wrap about-grid">
             <div>
               <span className="eyebrow">04 &mdash; Background</span>
-              <h2>Background</h2>
-              <p>I&apos;m an Information Technology student in Davao who builds websites for people and small businesses. I turn a rough idea into a finished site: planning the layout, writing the code, and testing it on real phones, tablets, and desktops.</p>
+              <h2>My <em>Background</em></h2>
+              <p>I&apos;m a web developer in Davao who builds websites for people and small businesses. I turn a rough idea into a finished site: planning the layout, writing the code, and testing it on real phones, tablets, and desktops.</p>
               <p>You get clear communication, honest timelines, and a site you can actually update.</p>
               <h3 className="sub">Education</h3>
               <ol className="timeline">
@@ -194,7 +195,7 @@ export default function Home() {
         <section className="contact" id="contact">
           <div className="wrap">
             <span className="eyebrow">05 &mdash; Contact</span>
-            <h2>Let&apos;s work together</h2>
+            <h2>Let&apos;s <em>work</em> together</h2>
             <p>Have a website in mind? Send me a short message about what you need and when you need it. I&apos;ll reply with next steps.</p>
             <div className="actions">
               <a className="btn primary" href="mailto:edselpaul12@gmail.com?subject=Project%20inquiry">Email me</a>

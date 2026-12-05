@@ -21,7 +21,7 @@ export default function Interactions() {
       themeBtn.textContent = dark ? "\u2600" : "\u263E";
       themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
       const m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", dark ? "#0f0f0f" : "#fafafa");
+      if (m) m.setAttribute("content", dark ? "#121212" : "#e9e5e1");
     }
     on(themeBtn, "click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";

@@ -25,15 +25,16 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#3b1c19",
+  themeColor: "#121212",
 };
 
 // Runs before the page paints so the wrong theme never flashes.
+// Defaults to dark unless the visitor picked a theme with the toggle.
 const themeScript = `
 (function () {
   var t = null;
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  if (!t) t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  if (!t) t = "dark";
   document.documentElement.setAttribute("data-theme", t);
 })();
 `;
